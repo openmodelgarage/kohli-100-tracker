@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kohli Hundred Tracker · Open Model Garage</title>
+<meta name="description" content="Virat Kohli's road to 100 international hundreds. Unofficial fan tracker.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kohli: road to 100 hundreds">
+<meta property="og:description" content="88 so far. 12 to go. Unofficial fan tracker by Open Model Garage.">
+<meta property="og:image" content="https://openmodelgarage.github.io/kohli-100-tracker/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://openmodelgarage.github.io/kohli-100-tracker/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://openmodelgarage.github.io/kohli-100-tracker/og.png">
 <meta name="theme-color" content="#0d0f12">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -60,12 +69,14 @@ $('latest').textContent = `Latest: ${L.score} v ${L.opponent}, ${L.venue}, ${L.d
 const days = Math.ceil((new Date(D.worldCup.start) - new Date()) / 864e5);
 $('days').textContent = Math.max(days, 0);
 if (D.worldCup.approximate) $('approx').textContent = ' (approx.)';
+
 const conf = D.upcomingOdis.filter(s => s.confirmed).reduce((a, s) => a + (s.matches || 0), 0);
 const tent = D.upcomingOdis.filter(s => !s.confirmed).reduce((a, s) => a + (s.matches || 0), 0);
-$('odis').textContent = conf ? conf : '≥' + tent;
-$('odisl').textContent = conf ? 'confirmed India ODIs left' : 'ODIs listed, not yet confirmed';
+const open = D.upcomingOdis.some(s => s.confirmed && !s.matches);
+$('odis').textContent = conf ? conf + (open ? '+' : '') : '≥' + tent;
+$('odisl').textContent = conf ? 'confirmed India ODIs left' + (open ? ' (+ Asia Cup, count TBC)' : '') : 'ODIs listed, not yet confirmed';
 $('list').innerHTML = D.upcomingOdis.map(s =>
-  `<li><span>${s.series}<span class="tag">${s.confirmed ? 'confirmed' : 'tentative'}</span></span><b>${s.matches ? s.matches + ' ODIs' : 'TBC'} · ${s.when}</b></li>`).join('');
+  `<li><span>${s.series}<span class="tag">${s.confirmed ? 'confirmed' : 'tentative'}</span></span><b style="text-align:right">${s.matches ? s.matches + ' ODIs · ' : ''}${s.when}</b></li>`).join('');
 $('foot').innerHTML = `Unofficial fan tracker by Open Model Garage. Not affiliated with BCCI, ICC or Virat Kohli.<br>
   Centuries: ${D.centuriesSource}. Updated ${D.updated}. Tentative fixtures can change.`;
 $('share').onclick = async () => {
