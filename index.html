@@ -70,13 +70,14 @@ const days = Math.ceil((new Date(D.worldCup.start) - new Date()) / 864e5);
 $('days').textContent = Math.max(days, 0);
 if (D.worldCup.approximate) $('approx').textContent = ' (approx.)';
 
-const conf = D.upcomingOdis.filter(s => s.confirmed).reduce((a, s) => a + (s.matches || 0), 0);
-const tent = D.upcomingOdis.filter(s => !s.confirmed).reduce((a, s) => a + (s.matches || 0), 0);
-const open = D.upcomingOdis.some(s => s.confirmed && !s.matches);
-$('odis').textContent = conf ? conf + (open ? '+' : '') : '≥' + tent;
-$('odisl').textContent = conf ? 'confirmed India ODIs left' + (open ? ' (+ Asia Cup, count TBC)' : '') : 'ODIs listed, not yet confirmed';
+const mn = m => m == null ? 0 : (typeof m === 'object' ? m.min : m), mx = m => m == null ? 0 : (typeof m === 'object' ? m.max : m);
+const fmt = m => m == null ? 'TBC' : (typeof m === 'object' ? `${m.min}-${m.max}` : m);
+const conf = D.upcomingOdis.filter(s => s.confirmed).reduce((a, s) => a + mn(s.matches), 0);
+const lo = D.upcomingOdis.reduce((a, s) => a + mn(s.matches), 0), hi = D.upcomingOdis.reduce((a, s) => a + mx(s.matches), 0);
+$('odis').textContent = lo === hi ? lo : lo + '-' + hi;
+$('odisl').textContent = `India ODIs before the World Cup (${conf} confirmed, rest tentative)`;
 $('list').innerHTML = D.upcomingOdis.map(s =>
-  `<li><span>${s.series}<span class="tag">${s.confirmed ? 'confirmed' : 'tentative'}</span></span><b style="text-align:right">${s.matches ? s.matches + ' ODIs · ' : ''}${s.when}</b></li>`).join('');
+  `<li><span>${s.series}<span class="tag">${s.confirmed ? 'confirmed' : 'tentative'}</span></span><b style="text-align:right">${fmt(s.matches)} ODIs · ${s.when}</b></li>`).join('');
 $('foot').innerHTML = `Unofficial fan tracker by Open Model Garage. Not affiliated with BCCI, ICC or Virat Kohli.<br>
   Centuries: ${D.centuriesSource}. Updated ${D.updated}. Tentative fixtures can change.`;
 $('share').onclick = async () => {

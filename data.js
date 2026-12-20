@@ -15,10 +15,16 @@ window.KOHLI_DATA = {
 
   // India ODIs from 21 Dec 2026 to the World Cup (research 2026-12-20, Wikipedia pages below; bcci.tv fixtures page would not load).
   // confirmed:true = the source says the fixtures are announced/scheduled. matches:null = India's match count not published yet.
+  // matches = a number, or {min,max} when the count is a range. confirmed:false = tentative (dates TBD).
+  // Rows 3-4 come from a list the director pasted on 2026-12-20 (source not named); row 1-2 are checked on Wikipedia.
   upcomingOdis: [
     { series: "Zimbabwe in India", matches: 3, when: "3, 6, 9 Jan 2027 (Kolkata, Hyderabad, Mumbai)", confirmed: true,
       source: "https://en.wikipedia.org/wiki/Zimbabwean_cricket_team_in_India_in_2026%E2%80%9327" },
-    { series: "Asia Cup, Bangladesh (ODI format)", matches: null, when: "18 Jun to 4 Jul 2027, India's matches TBC", confirmed: true,
-      source: "https://en.wikipedia.org/wiki/2027_Asia_Cup" }
+    { series: "India in West Indies", matches: 3, when: "July 2027, dates TBD", confirmed: false,
+      source: "director's list; Wikipedia 2027 season table has a West Indies v India row for July 2027 (ODI count inferred from the column, no dates)" },
+    { series: "Asia Cup, Bangladesh (ODI format)", matches: { min: 2, max: 6 }, when: "18 Jun to 4 Jul 2027, fixtures TBD", confirmed: false,
+      source: "https://en.wikipedia.org/wiki/2027_Asia_Cup (window confirmed; India's count from the director's list)" },
+    { series: "India in South Africa", matches: 6, when: "Aug/Sep 2027, dates TBD", confirmed: false,
+      source: "director's list ONLY: no South Africa v India entry found on Wikipedia (2027 season page, 2026-12-20)" }
   ]
 };
