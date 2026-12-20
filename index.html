@@ -16,6 +16,8 @@
 <meta name="theme-color" content="#0d0f12">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <style>
   :root{--bg:#0d0f12;--card:#161a20;--line:#262c35;--text:#eef1f5;--dim:#8d97a5;--gold:#e8b44a}
   *{box-sizing:border-box;margin:0}
@@ -57,7 +59,9 @@
     <div class="lbl" style="margin:0 0 6px">India's World Cup group matches (Group A)</div>
     <ul id="wc"></ul>
   </div>
-  <button id="share">Share</button>
+  <button id="install" style="margin-bottom:10px">Add to your phone or computer</button>
+  <div id="help" class="lbl" style="display:none;margin:0 0 10px"></div>
+  <button id="share" style="background:var(--card);color:var(--text);border:1px solid var(--line)">Share</button>
   <footer id="foot"></footer>
 </main>
 <script>document.write('<script src="data.js?t='+Math.floor(Date.now()/60000)+'"><\/script>')</script>
@@ -91,6 +95,19 @@ $('share').onclick = async () => {
   const t = `Virat Kohli has ${total} international hundreds, ${togo} to go for 100. ${Math.max(days,0)} days to India's first 2027 World Cup match.`;
   try { navigator.share ? await navigator.share({title: document.title, text: t, url: location.href})
     : (await navigator.clipboard.writeText(t + ' ' + location.href), $('share').textContent = 'Copied'); } catch (e) {}
+};
+let dp = null;
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+if (standalone) $('install').style.display = 'none';
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); dp = e; });
+addEventListener('appinstalled', () => { $('install').style.display = 'none'; $('help').style.display = 'none'; });
+$('install').onclick = async () => {
+  if (dp) { dp.prompt(); await dp.userChoice; dp = null; return; }
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua);
+  $('help').textContent = ios ? 'On iPhone or iPad: tap the Share icon in Safari, then "Add to Home Screen".'
+    : /Android/.test(ua) ? 'On Android: open the browser menu (three dots), then "Install app" or "Add to Home screen".'
+    : 'On a computer: in Chrome or Edge, click the install icon at the right of the address bar, or open the menu and choose "Install" or "Cast, save and share > Install page as app".';
+  $('help').style.display = 'block';
 };
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
 </script>
