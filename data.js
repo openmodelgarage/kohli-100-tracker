@@ -11,7 +11,17 @@ window.KOHLI_DATA = {
 
   // 2027 ODI World Cup: 2 Oct to 21 Nov 2027 (Wikipedia 2027 Cricket World Cup page, read 2026-12-20).
   // India's first match is reported as 7 Oct 2027 v Australia, Cape Town: UNVERIFIED (summary only), not used.
-  worldCup: { label: "ODI World Cup 2027, South Africa", start: "2027-10-02", approximate: false },
+  worldCup: { label: "ODI World Cup 2027, South Africa", start: "2027-10-02", approximate: false,
+    // India's group fixtures (Group A): director's list + Wikipedia 2027 Cricket World Cup page via a summary (times 1:30 PM IST = 10:00 UTC+2,
+    // both agree). NOT read verbatim from the fixture table: check icc-cricket.com before using them in a video.
+    indiaFirst: "2027-10-07",
+    fixtures: [
+      { date: "2027-10-07", opp: "Australia", venue: "Newlands, Cape Town" },
+      { date: "2027-10-10", opp: "Pakistan", venue: "Wanderers, Johannesburg" },
+      { date: "2027-10-14", opp: "Afghanistan", venue: "SuperSport Park, Centurion" },
+      { date: "2027-10-17", opp: "Qualifier A", venue: "Mangaung Oval, Bloemfontein" },
+      { date: "2027-10-24", opp: "Zimbabwe", venue: "Mosi-oa-Tunya, Victoria Falls" }
+    ], timeIST: "1:30 PM" },
 
   // India ODIs from 21 Dec 2026 to the World Cup (research 2026-12-20, Wikipedia pages below; bcci.tv fixtures page would not load).
   // confirmed:true = the source says the fixtures are announced/scheduled. matches:null = India's match count not published yet.

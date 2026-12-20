@@ -46,12 +46,16 @@
     <div class="lbl" id="latest"></div>
   </div>
   <div class="row">
-    <div class="card"><div class="mid" id="days">–</div><div class="lbl">days to the World Cup<span id="approx"></span></div></div>
+    <div class="card"><div class="mid" id="days">–</div><div class="lbl">days to India's first World Cup match<span id="approx"></span></div></div>
     <div class="card"><div class="mid" id="odis">–</div><div class="lbl" id="odisl">India ODIs left</div></div>
   </div>
   <div class="card">
     <div class="lbl" style="margin:0 0 6px">India's ODIs before the World Cup</div>
     <ul id="list"></ul>
+  </div>
+  <div class="card">
+    <div class="lbl" style="margin:0 0 6px">India's World Cup group matches (Group A)</div>
+    <ul id="wc"></ul>
   </div>
   <button id="share">Share</button>
   <footer id="foot"></footer>
@@ -66,7 +70,7 @@ $('togo').textContent = `${togo} to go`;
 $('split').textContent = `Tests ${H.test} · ODIs ${H.odi} · T20Is ${H.t20i}`;
 const L = D.latestCentury;
 $('latest').textContent = `Latest: ${L.score} v ${L.opponent}, ${L.venue}, ${L.date}`;
-const days = Math.ceil((new Date(D.worldCup.start) - new Date()) / 864e5);
+const days = Math.ceil((new Date(D.worldCup.indiaFirst || D.worldCup.start) - new Date()) / 864e5);
 $('days').textContent = Math.max(days, 0);
 if (D.worldCup.approximate) $('approx').textContent = ' (approx.)';
 
@@ -78,10 +82,13 @@ $('odis').textContent = lo === hi ? lo : lo + '-' + hi;
 $('odisl').textContent = `India ODIs before the World Cup (${conf} confirmed, rest tentative)`;
 $('list').innerHTML = D.upcomingOdis.map(s =>
   `<li><span>${s.series}<span class="tag">${s.confirmed ? 'confirmed' : 'tentative'}</span></span><b style="text-align:right">${fmt(s.matches)} ODIs · ${s.when}</b></li>`).join('');
+const W = D.worldCup, mon = d => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'short'});
+$('wc').innerHTML = (W.fixtures || []).map(f => `<li><span>${mon(f.date)} · v ${f.opp}</span><b style="text-align:right">${f.venue}</b></li>`).join('')
+  + `<li><span>All at ${W.timeIST} IST</span><b>check ICC before relying on these</b></li>`;
 $('foot').innerHTML = `Unofficial fan tracker by Open Model Garage. Not affiliated with BCCI, ICC or Virat Kohli.<br>
   Centuries: ${D.centuriesSource}. Updated ${D.updated}. Tentative fixtures can change.`;
 $('share').onclick = async () => {
-  const t = `Kohli has ${total} international hundreds, ${togo} to go for 100. ${Math.max(days,0)} days to the 2027 World Cup.`;
+  const t = `Kohli has ${total} international hundreds, ${togo} to go for 100. ${Math.max(days,0)} days to India's first 2027 World Cup match.`;
   try { navigator.share ? await navigator.share({title: document.title, text: t, url: location.href})
     : (await navigator.clipboard.writeText(t + ' ' + location.href), $('share').textContent = 'Copied'); } catch (e) {}
 };
