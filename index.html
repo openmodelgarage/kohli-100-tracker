@@ -56,7 +56,7 @@
   <button id="share">Share</button>
   <footer id="foot"></footer>
 </main>
-<script src="data.js"></script>
+<script>document.write('<script src="data.js?t='+Math.floor(Date.now()/60000)+'"><\/script>')</script>
 <script>
 const D = window.KOHLI_DATA, $ = id => document.getElementById(id);
 const H = D.hundreds, total = H.test + H.odi + H.t20i, togo = D.target - total;
