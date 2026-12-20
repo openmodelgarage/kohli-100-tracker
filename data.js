@@ -15,6 +15,9 @@ window.KOHLI_DATA = {
     // India's group fixtures (Group A): director's list + Wikipedia 2027 Cricket World Cup page via a summary (times 1:30 PM IST = 10:00 UTC+2,
     // both agree). NOT read verbatim from the fixture table: check icc-cricket.com before using them in a video.
     indiaFirst: "2027-10-07",
+    // Matches India plays AT the World Cup: 5 group games fixed; reaching the final adds Super 7 (6) + semi-final + final = 13 in all.
+    // Source: the director's pasted table (2026-12-20); Wikipedia's page only lists the Super 7 slots as likely. Tentative.
+    indiaMatchesGroup: 5, indiaMatchesIfFinal: 13,
     fixtures: [
       { date: "2027-10-07", opp: "Australia", venue: "Newlands, Cape Town" },
       { date: "2027-10-10", opp: "Pakistan", venue: "Wanderers, Johannesburg" },

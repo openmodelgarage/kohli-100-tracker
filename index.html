@@ -58,6 +58,11 @@
     <ul id="list"></ul>
   </div>
   <div class="card">
+    <div class="lbl" style="margin:0 0 4px">If India reaches the World Cup final</div>
+    <div class="mid" id="runway" style="color:var(--gold)">-</div>
+    <div class="lbl" id="runwayl"></div>
+  </div>
+  <div class="card">
     <div class="lbl" style="margin:0 0 6px">India's World Cup group matches (Group A)</div>
     <ul id="wc"></ul>
   </div>
@@ -86,6 +91,9 @@ $('odis').textContent = lo === hi ? lo : lo + '-' + hi;
 $('odisl').textContent = `India ODIs before the World Cup (${conf} confirmed, rest tentative)`;
 $('list').innerHTML = D.upcomingOdis.map(s =>
   `<li><span>${s.series}<span class="tag">${s.confirmed ? 'confirmed' : 'tentative'}</span></span><b style="text-align:right">${fmt(s.matches)} ODIs · ${s.when}</b></li>`).join('');
+const Wc = D.worldCup, tlo = lo + Wc.indiaMatchesGroup, thi = hi + Wc.indiaMatchesIfFinal;
+$('runway').textContent = 'up to ' + thi + ' ODIs';
+$('runwayl').textContent = `${lo}-${hi} before the World Cup + ${Wc.indiaMatchesGroup}-${Wc.indiaMatchesIfFinal} at it (5 group games, then Super 7, semi-final and final). ${tlo} if India go out in the group stage. Tentative.`;
 const W = D.worldCup, mon = d => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'short'});
 $('wc').innerHTML = (W.fixtures || []).map(f => `<li><span>${mon(f.date)} · v ${f.opp}</span><b style="text-align:right">${f.venue}</b></li>`).join('')
   + `<li><span>All at ${W.timeIST} IST</span><b>check ICC before relying on these</b></li>`;
