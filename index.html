@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kohli Hundred Tracker · Open Model Garage</title>
+<meta name="theme-color" content="#0d0f12">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root{--bg:#0d0f12;--card:#161a20;--line:#262c35;--text:#eef1f5;--dim:#8d97a5;--gold:#e8b44a}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--text);font-family:system-ui,Segoe UI,Roboto,sans-serif;min-height:100vh;display:flex;justify-content:center;padding:20px}
+  main{width:100%;max-width:440px}
+  h1{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:600;margin-bottom:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:12px}
+  .big{font-size:96px;line-height:1;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+  .lbl{color:var(--dim);font-size:13px;margin-top:6px}
+  .row{display:flex;gap:12px}.row .card{flex:1}
+  .mid{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums}
+  .bar{height:8px;background:var(--line);border-radius:8px;margin-top:12px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--gold)}
+  ul{list-style:none;padding:0;font-size:14px}li{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line);color:var(--dim)}
+  li b{color:var(--text);font-weight:600}.tag{font-size:11px;border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:6px}
+  button{width:100%;background:var(--gold);color:#111;border:0;border-radius:12px;padding:14px;font-size:15px;font-weight:700;cursor:pointer}
+  footer{font-size:11px;color:var(--dim);line-height:1.5;margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Kohli · Road to 100 hundreds</h1>
+  <div class="card">
+    <div class="big"><span id="c">–</span><span style="font-size:36px;color:var(--dim)"> / 100</span></div>
+    <div class="bar"><i id="fill"></i></div>
+    <div class="lbl" id="togo"></div>
+    <div class="lbl" id="split"></div>
+    <div class="lbl" id="latest"></div>
+  </div>
+  <div class="row">
+    <div class="card"><div class="mid" id="days">–</div><div class="lbl">days to the World Cup<span id="approx"></span></div></div>
+    <div class="card"><div class="mid" id="odis">–</div><div class="lbl" id="odisl">India ODIs left</div></div>
+  </div>
+  <div class="card">
+    <div class="lbl" style="margin:0 0 6px">India's ODIs before the World Cup</div>
+    <ul id="list"></ul>
+  </div>
+  <button id="share">Share</button>
+  <footer id="foot"></footer>
+</main>
+<script src="data.js"></script>
+<script>
+const D = window.KOHLI_DATA, $ = id => document.getElementById(id);
+const H = D.hundreds, total = H.test + H.odi + H.t20i, togo = D.target - total;
+$('c').textContent = total;
+$('fill').style.width = (total / D.target * 100) + '%';
+$('togo').textContent = `${togo} to go`;
+$('split').textContent = `Tests ${H.test} · ODIs ${H.odi} · T20Is ${H.t20i}`;
+const L = D.latestCentury;
+$('latest').textContent = `Latest: ${L.score} v ${L.opponent}, ${L.venue}, ${L.date}`;
+const days = Math.ceil((new Date(D.worldCup.start) - new Date()) / 864e5);
+$('days').textContent = Math.max(days, 0);
+if (D.worldCup.approximate) $('approx').textContent = ' (approx.)';
+const conf = D.upcomingOdis.filter(s => s.confirmed).reduce((a, s) => a + (s.matches || 0), 0);
+const tent = D.upcomingOdis.filter(s => !s.confirmed).reduce((a, s) => a + (s.matches || 0), 0);
+$('odis').textContent = conf ? conf : '≥' + tent;
+$('odisl').textContent = conf ? 'confirmed India ODIs left' : 'ODIs listed, not yet confirmed';
+$('list').innerHTML = D.upcomingOdis.map(s =>
+  `<li><span>${s.series}<span class="tag">${s.confirmed ? 'confirmed' : 'tentative'}</span></span><b>${s.matches ? s.matches + ' ODIs' : 'TBC'} · ${s.when}</b></li>`).join('');
+$('foot').innerHTML = `Unofficial fan tracker by Open Model Garage. Not affiliated with BCCI, ICC or Virat Kohli.<br>
+  Centuries: ${D.centuriesSource}. Updated ${D.updated}. Tentative fixtures can change.`;
+$('share').onclick = async () => {
+  const t = `Kohli has ${total} international hundreds, ${togo} to go for 100. ${Math.max(days,0)} days to the 2027 World Cup.`;
+  try { navigator.share ? await navigator.share({title: document.title, text: t, url: location.href})
+    : (await navigator.clipboard.writeText(t + ' ' + location.href), $('share').textContent = 'Copied'); } catch (e) {}
+};
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
