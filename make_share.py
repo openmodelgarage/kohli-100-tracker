@@ -8,7 +8,7 @@ total = g('test') + g('odi') + g('t20i'); target = g('target'); togo = target - 
 F = lambda n, s: ImageFont.truetype(r'C:\Windows\Fonts\%s.ttf' % n, s)
 im = Image.new('RGB', (1200, 630), '#0d0f12'); dr = ImageDraw.Draw(im)
 gold, dim = '#e8b44a', '#8d97a5'
-dr.text((70, 60), 'KOHLI  ·  ROAD TO 100 HUNDREDS', font=F('segoeuib', 34), fill=dim)
+dr.text((70, 60), 'VIRAT KOHLI  ·  ROAD TO 100 HUNDREDS', font=F('segoeuib', 34), fill=dim)
 dr.text((70, 130), str(total), font=F('segoeuib', 300), fill=gold)
 w = dr.textlength(str(total), font=F('segoeuib', 300))
 dr.text((70 + w + 20, 330), '/ %d' % target, font=F('segoeuib', 90), fill=dim)

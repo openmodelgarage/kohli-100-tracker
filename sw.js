@@ -1,4 +1,4 @@
-const C = 'kohli-v1', F = ['./', 'index.html', 'icon.svg', 'manifest.webmanifest'];
+const C = 'kohli-v2', F = ['./', 'index.html', 'icon.svg', 'hero.svg', 'manifest.webmanifest'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(F))));
 // data.js: network first so a new match shows up at once; cache when offline.
 self.addEventListener('fetch', e => e.respondWith(
